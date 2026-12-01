@@ -51,7 +51,9 @@ Future milestones will progressively introduce:
 .
 ├── docs/          # Product, domain and architecture documentation
 ├── frontend/      # Next.js frontend
-└── backend/       # ASP.NET Core API
+├── backend/       # ASP.NET Core API
+├── docker/       # Docker-related files
+└── database/       # Database-related files
 ```
 
 ---
