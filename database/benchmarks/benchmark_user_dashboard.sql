@@ -38,7 +38,7 @@
 --   events.occurrence_starts_at_local
 --   events.occurrence_ends_at_local
 --
--- No org_id / recurrence_starts_at_local / recurrence_ends_at_local aliases.
+-- No org_id / occurrence_starts_at_local / occurrence_ends_at_local aliases.
 --
 -- ============================================================================
 -- Scale knobs

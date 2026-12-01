@@ -31,9 +31,9 @@ For `recurring_event`:
 
 * `starts_at` must be null;
 * `ends_at` must be null;
-* `recurrence_starts_at_local` is required;
-* `recurrence_ends_at_local` is required;
-* `recurrence_ends_at_local` must be greater than `recurrence_starts_at_local`;
+* `occurrence_starts_at_local` is required;
+* `occurrence_ends_at_local` is required;
+* `occurrence_ends_at_local` must be greater than `occurrence_starts_at_local`;
 * `recurrence_timezone` is required;
 * `recurrence_rule` is required.
 
@@ -42,8 +42,8 @@ The local start and end values describe the wall-clock time of one theoretical o
 Example:
 
 ```text
-recurrence_starts_at_local = 2026-01-01 09:00
-recurrence_ends_at_local   = 2026-12-31 11:00
+occurrence_starts_at_local = 2026-01-01 09:00
+occurrence_ends_at_local   = 2026-12-31 11:00
 recurrence_timezone        = Europe/Paris
 ```
 
