@@ -30,3 +30,36 @@ next-env.d.ts
 
 # Clerk
 .clerk
+
+# ==========================================
+# .NET / ASP.NET Core
+# ==========================================
+
+# Build artifacts
+[Bb]in/
+[Oo]bj/
+artifacts/
+
+# Test results and code coverage
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# JetBrains Rider
+.idea/
+*.DotSettings.user
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.sln.docstates
+
+appsettings.Local.json
+http-client.private.env.json
+
+# Certificates and private keys
+*.pfx
+*.p12
+*.key
