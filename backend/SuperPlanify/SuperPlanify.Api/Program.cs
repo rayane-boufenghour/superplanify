@@ -1,3 +1,6 @@
+using Microsoft.EntityFrameworkCore;
+using SuperPlanify.Api.Persistence;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -5,6 +8,11 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+var connectionString = builder.Configuration.GetConnectionString("SuperPlanify") ??
+                       throw new InvalidOperationException("Connection string 'SuperPlanify' is missing.");
+
+builder.Services.AddDbContext<SuperPlanifyDbContext>(options => options.UseNpgsql(connectionString));
 
 var app = builder.Build();
 
