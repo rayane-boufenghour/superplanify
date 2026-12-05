@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using SuperPlanify.Api.Persistence;
+using SuperPlanify.Api.Persistence.Enums;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,7 +13,14 @@ builder.Services.AddOpenApi();
 var connectionString = builder.Configuration.GetConnectionString("SuperPlanify") ??
                        throw new InvalidOperationException("Connection string 'SuperPlanify' is missing.");
 
-builder.Services.AddDbContext<SuperPlanifyDbContext>(options => options.UseNpgsql(connectionString));
+builder.Services.AddDbContext<SuperPlanifyDbContext>(
+    options => options.UseNpgsql(
+        connectionString,
+        npgsqlOptions =>
+        {
+            npgsqlOptions.MapEnum<OrganizationMembershipRole>(
+                "organization_membership_role");
+        }));
 
 var app = builder.Build();
 

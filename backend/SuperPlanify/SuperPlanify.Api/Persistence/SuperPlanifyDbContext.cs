@@ -1,21 +1,40 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Conventions;
 using SuperPlanify.Api.Persistence.Entities;
 
 namespace SuperPlanify.Api.Persistence;
 
 public class SuperPlanifyDbContext : DbContext
 {
-    public SuperPlanifyDbContext(DbContextOptions<SuperPlanifyDbContext> options) : base(options)
+    public SuperPlanifyDbContext(
+        DbContextOptions<SuperPlanifyDbContext> options)
+        : base(options)
     {
-        
     }
 
     public DbSet<User> Users => Set<User>();
 
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    public DbSet<Organization> Organizations
+        => Set<Organization>();
+
+    public DbSet<OrganizationMembership> OrganizationMemberships
+        => Set<OrganizationMembership>();
+
+    protected override void ConfigureConventions(
+        ModelConfigurationBuilder configurationBuilder)
+    {
+        base.ConfigureConventions(configurationBuilder);
+
+        configurationBuilder.Conventions.Remove(
+            typeof(ForeignKeyIndexConvention));
+    }
+
+    protected override void OnModelCreating(
+        ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
-        
-        modelBuilder.ApplyConfigurationsFromAssembly(typeof(SuperPlanifyDbContext).Assembly);
+
+        modelBuilder.ApplyConfigurationsFromAssembly(
+            typeof(SuperPlanifyDbContext).Assembly);
     }
 }
