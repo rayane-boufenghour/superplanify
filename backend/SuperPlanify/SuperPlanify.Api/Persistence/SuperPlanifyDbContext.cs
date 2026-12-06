@@ -23,6 +23,7 @@ public class SuperPlanifyDbContext : DbContext
     public DbSet<Schedule> Schedules => Set<Schedule>();
     
     public DbSet<Activity> Activities => Set<Activity>();
+    public DbSet<Event> Events => Set<Event>();
 
     protected override void ConfigureConventions(
         ModelConfigurationBuilder configurationBuilder)

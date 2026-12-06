@@ -20,6 +20,9 @@ builder.Services.AddDbContext<SuperPlanifyDbContext>(
         {
             npgsqlOptions.MapEnum<OrganizationMembershipRole>(
                 "organization_membership_role");
+
+            npgsqlOptions.MapEnum<EventType>(
+                "event_type");
         }));
 
 var app = builder.Build();

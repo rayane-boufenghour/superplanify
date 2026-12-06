@@ -17,4 +17,7 @@ public class Schedule
 
     public required DateTime CreatedAt { get; set; }
     public required DateTime UpdatedAt { get; set; }
+    
+    public ICollection<Event> Events { get; set; }
+        = new List<Event>();
 }
