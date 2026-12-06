@@ -24,6 +24,8 @@ public class SuperPlanifyDbContext : DbContext
     
     public DbSet<Activity> Activities => Set<Activity>();
     public DbSet<Event> Events => Set<Event>();
+    public DbSet<EventException> EventExceptions
+        => Set<EventException>();
 
     protected override void ConfigureConventions(
         ModelConfigurationBuilder configurationBuilder)

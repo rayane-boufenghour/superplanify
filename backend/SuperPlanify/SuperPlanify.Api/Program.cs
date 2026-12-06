@@ -23,6 +23,9 @@ builder.Services.AddDbContext<SuperPlanifyDbContext>(
 
             npgsqlOptions.MapEnum<EventType>(
                 "event_type");
+
+            npgsqlOptions.MapEnum<EventExceptionType>(
+                "event_exception_type");
         }));
 
 var app = builder.Build();

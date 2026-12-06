@@ -28,4 +28,7 @@ public class Event
 
     public required DateTime CreatedAt { get; set; }
     public required DateTime UpdatedAt { get; set; }
+    
+    public ICollection<EventException> Exceptions { get; set; }
+        = new List<EventException>();
 }
