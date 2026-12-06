@@ -26,6 +26,9 @@ builder.Services.AddDbContext<SuperPlanifyDbContext>(
 
             npgsqlOptions.MapEnum<EventExceptionType>(
                 "event_exception_type");
+
+            npgsqlOptions.MapEnum<CustomFieldOverrideOperation>(
+                "custom_field_override_operation");
         }));
 
 var app = builder.Build();

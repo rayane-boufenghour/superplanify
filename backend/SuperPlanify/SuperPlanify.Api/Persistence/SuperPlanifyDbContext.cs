@@ -33,6 +33,8 @@ public class SuperPlanifyDbContext : DbContext
 
     public DbSet<EventCustomFieldValue> EventCustomFieldValues
         => Set<EventCustomFieldValue>();
+    public DbSet<EventExceptionCustomFieldOverride> EventExceptionCustomFieldOverrides
+        => Set<EventExceptionCustomFieldOverride>();
 
     protected override void ConfigureConventions(
         ModelConfigurationBuilder configurationBuilder)

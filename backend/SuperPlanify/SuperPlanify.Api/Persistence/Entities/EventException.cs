@@ -21,4 +21,6 @@ public class EventException
 
     public required DateTime CreatedAt { get; set; }
     public required DateTime UpdatedAt { get; set; }
+    public ICollection<EventExceptionCustomFieldOverride> CustomFieldOverrides
+    { get; set; } = new List<EventExceptionCustomFieldOverride>();
 }
