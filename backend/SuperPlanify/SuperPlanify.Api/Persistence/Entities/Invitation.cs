@@ -18,7 +18,5 @@ public class Invitation
         = InvitationStatus.Pending;
 
     public required DateTime CreatedAt { get; set; }
-
-    public DateTime? AcceptedAt { get; set; }
     public DateTime? DeclinedAt { get; set; }
 }
