@@ -26,4 +26,6 @@ public class Organization
     
     public ICollection<Activity> Activities { get; set; }
         = new List<Activity>();
+    public ICollection<OrganizationCustomField> CustomFields { get; set; }
+        = new List<OrganizationCustomField>();
 }
