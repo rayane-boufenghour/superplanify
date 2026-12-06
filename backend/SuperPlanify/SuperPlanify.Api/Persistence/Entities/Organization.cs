@@ -23,4 +23,7 @@ public class Organization
     
     public ICollection<Schedule> Schedules { get; set; }
         = new List<Schedule>();
+    
+    public ICollection<Activity> Activities { get; set; }
+        = new List<Activity>();
 }

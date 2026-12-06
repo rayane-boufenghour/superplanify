@@ -151,6 +151,7 @@ Table events {
 }
 
 Ref: events.schedule_id > schedules.id
+Ref: events.source_activity_id > activities.id [delete: set null]
 
 Table event_exceptions {
   id bigint [pk, increment]
