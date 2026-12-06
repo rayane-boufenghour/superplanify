@@ -28,4 +28,6 @@ public class Organization
         = new List<Activity>();
     public ICollection<OrganizationCustomField> CustomFields { get; set; }
         = new List<OrganizationCustomField>();
+    public ICollection<Invitation> Invitations { get; set; }
+        = new List<Invitation>();
 }

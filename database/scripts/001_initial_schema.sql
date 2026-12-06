@@ -17,10 +17,7 @@ CREATE TYPE custom_field_override_operation AS ENUM (
 
 CREATE TYPE invitation_status AS ENUM (
     'pending',
-    'accepted',
-    'declined',
-    'revoked',
-    'expired'
+    'declined'
 );
 
 CREATE TYPE organization_membership_role AS ENUM (
@@ -265,7 +262,6 @@ CREATE TABLE invitations (
     status invitation_status NOT NULL DEFAULT 'pending',
 
     created_at timestamptz NOT NULL,
-    accepted_at timestamptz,
     declined_at timestamptz,
 
     CONSTRAINT uq_invitations_organization_email

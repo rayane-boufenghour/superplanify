@@ -20,10 +20,7 @@ Enum custom_field_override_operation {
 
 Enum invitation_status {
   pending
-  accepted
   declined
-  revoked
-  expired
 }
 
 Enum organization_membership_role {
@@ -246,7 +243,6 @@ Table invitations {
   status invitation_status [not null, default: 'pending']
 
   created_at timestamptz [not null]
-  accepted_at timestamptz
   declined_at timestamptz
 
   Indexes {

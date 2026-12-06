@@ -29,6 +29,9 @@ builder.Services.AddDbContext<SuperPlanifyDbContext>(
 
             npgsqlOptions.MapEnum<CustomFieldOverrideOperation>(
                 "custom_field_override_operation");
+
+            npgsqlOptions.MapEnum<InvitationStatus>(
+                "invitation_status");
         }));
 
 var app = builder.Build();
