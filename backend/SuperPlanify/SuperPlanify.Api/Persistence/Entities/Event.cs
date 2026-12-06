@@ -31,4 +31,6 @@ public class Event
     
     public ICollection<EventException> Exceptions { get; set; }
         = new List<EventException>();
+    public ICollection<EventCustomFieldValue> CustomFieldValues { get; set; }
+        = new List<EventCustomFieldValue>();
 }

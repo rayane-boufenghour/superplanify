@@ -12,4 +12,6 @@ public class Activity
 
     public required DateTime CreatedAt { get; set; }
     public required DateTime UpdatedAt { get; set; }
+    public ICollection<ActivityCustomFieldValue> CustomFieldValues { get; set; }
+        = new List<ActivityCustomFieldValue>();
 }
