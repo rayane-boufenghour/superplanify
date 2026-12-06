@@ -20,4 +20,7 @@ public class Organization
 
     public ICollection<OrganizationMembership> Memberships { get; set; }
         = new List<OrganizationMembership>();
+    
+    public ICollection<Schedule> Schedules { get; set; }
+        = new List<Schedule>();
 }

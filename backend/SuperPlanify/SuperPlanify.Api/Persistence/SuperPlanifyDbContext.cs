@@ -19,6 +19,8 @@ public class SuperPlanifyDbContext : DbContext
 
     public DbSet<OrganizationMembership> OrganizationMemberships
         => Set<OrganizationMembership>();
+    
+    public DbSet<Schedule> Schedules => Set<Schedule>();
 
     protected override void ConfigureConventions(
         ModelConfigurationBuilder configurationBuilder)
