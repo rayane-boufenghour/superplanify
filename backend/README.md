@@ -139,3 +139,7 @@ dotnet ef database update 0
 - Do not commit credentials, `bin/`, `obj/` or temporary SQL review exports.
 - EF Core migrations are the executable history of the application schema. Do not independently evolve the legacy handwritten SQL or modify the database schema manually.
 - Use the DBML and architecture documentation as design references; keep them consistent with intentional schema changes.
+
+## 7. Using Clerk webhooks locally
+
+See - [Clerk webhooks — Local development](clerk_webhooks.md)

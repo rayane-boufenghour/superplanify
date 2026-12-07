@@ -87,4 +87,23 @@ public static class AuthenticationExtensions
 
         return services;
     }
+
+    public static IServiceCollection AddSvixWebhookAuthentication(
+        this IServiceCollection services,
+        IConfiguration configuration)
+    {
+        var webhookSigningSecret =
+            configuration["Clerk:WebhookSigningSecret"];
+
+        if (string.IsNullOrWhiteSpace(webhookSigningSecret))
+        {
+            throw new InvalidOperationException(
+                "Clerk webhook signing secret is missing.");
+        }
+
+        services.AddSingleton(
+            new Svix.Webhook(webhookSigningSecret));
+
+        return services;
+    }
 }
