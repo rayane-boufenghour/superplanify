@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using SuperPlanify.Api.Persistence;
 using SuperPlanify.Api.Persistence.Enums;
+using Microsoft.AspNetCore.Authorization;
+using SuperPlanify.Api.Authentication;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -34,6 +36,17 @@ builder.Services.AddDbContext<SuperPlanifyDbContext>(
                 "invitation_status");
         }));
 
+builder.Services.AddClerkAuthentication(
+    builder.Configuration, 
+    builder.Environment);
+
+builder.Services
+    .AddAuthorizationBuilder()
+    .SetFallbackPolicy(
+        new AuthorizationPolicyBuilder()
+            .RequireAuthenticatedUser()
+            .Build());
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -44,6 +57,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
