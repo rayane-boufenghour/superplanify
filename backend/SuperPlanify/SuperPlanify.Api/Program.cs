@@ -3,6 +3,7 @@ using SuperPlanify.Api.Persistence;
 using SuperPlanify.Api.Persistence.Enums;
 using Microsoft.AspNetCore.Authorization;
 using SuperPlanify.Api.Authentication;
+using SuperPlanify.Api.Integrations.Clerk;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -37,8 +38,7 @@ builder.Services.AddDbContext<SuperPlanifyDbContext>(
         }));
 
 builder.Services.AddClerkAuthentication(
-    builder.Configuration, 
-    builder.Environment);
+    builder.Configuration);
 
 builder.Services
     .AddAuthorizationBuilder()
@@ -49,7 +49,13 @@ builder.Services
 
 builder.Services.AddSvixWebhookAuthentication(builder.Configuration);
 
+builder.Services.AddScoped<ClerkUserSyncService>();
+
+builder.Services.AddProblemDetails();
+
 var app = builder.Build();
+
+app.UseExceptionHandler();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

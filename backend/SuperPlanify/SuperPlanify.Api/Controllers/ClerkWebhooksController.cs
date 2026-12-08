@@ -3,6 +3,7 @@ using System.Text;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using SuperPlanify.Api.Integrations.Clerk;
 using Svix;
 using Svix.Exceptions;
 
@@ -12,6 +13,7 @@ namespace SuperPlanify.Api.Controllers;
 [Route("api/webhooks/clerk")]
 public class ClerkWebhooksController(
     Webhook webhook,
+    ClerkUserSyncService userSyncService,
     ILogger<ClerkWebhooksController> logger)
     : ControllerBase
 {
@@ -77,7 +79,41 @@ public class ClerkWebhooksController(
                 "Received verified Clerk webhook: {EventType}",
                 type.GetString());
 
-            // Temporary: no business processing yet.
+            switch (type.GetString())
+            {
+                case "user.created":
+                {
+                    if (!root.TryGetProperty("data", out var data) ||
+                        data.ValueKind != JsonValueKind.Object)
+                    {
+                        return BadRequest();
+                    }
+
+                    var clerkUser = data.Deserialize<ClerkUserData>();
+
+                    if (clerkUser is null)
+                    {
+                        return BadRequest();
+                    }
+
+                    var success = await userSyncService.CreateAsync(
+                        clerkUser,
+                        cancellationToken);
+
+                    if (!success)
+                    {
+                        logger.LogWarning("Invalid or incomplete Clerk user data.");
+
+                        return UnprocessableEntity();
+                    }
+
+                    break;
+                }
+                case "user.updated":
+                case "user.deleted":
+                    // Not implemented yet
+                    return StatusCode(503);
+            }
 
             return Ok();
         }

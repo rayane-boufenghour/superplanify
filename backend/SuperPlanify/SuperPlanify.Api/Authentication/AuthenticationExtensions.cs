@@ -8,8 +8,7 @@ public static class AuthenticationExtensions
 {
     public static IServiceCollection AddClerkAuthentication(
         this IServiceCollection services,
-        IConfiguration configuration,
-        IWebHostEnvironment environment)
+        IConfiguration configuration)
     {
         var clerkIssuer = configuration["Clerk:Issuer"]
                           ?? throw new InvalidOperationException(
@@ -34,7 +33,7 @@ public static class AuthenticationExtensions
                 options.Authority = clerkIssuer;
                 options.RequireHttpsMetadata = true;
                 options.MapInboundClaims = false;
-                options.IncludeErrorDetails = environment.IsDevelopment();
+                options.IncludeErrorDetails = false;
 
                 options.TokenValidationParameters = new TokenValidationParameters
                 {
