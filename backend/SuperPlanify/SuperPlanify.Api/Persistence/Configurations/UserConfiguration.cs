@@ -52,6 +52,10 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
             .HasColumnName("updated_at")
             .HasColumnType("timestamptz")
             .IsRequired();
+        
+        builder.Property(user => user.AuthProviderUpdatedAtMs)
+            .HasColumnName("auth_provider_updated_at_ms")
+            .HasColumnType("bigint");
 
         builder.Property(u => u.LastSeenAt)
             .HasColumnName("last_seen_at")

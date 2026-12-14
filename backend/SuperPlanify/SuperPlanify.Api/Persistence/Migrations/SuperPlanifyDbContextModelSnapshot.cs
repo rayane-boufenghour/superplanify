@@ -488,6 +488,10 @@ namespace SuperPlanify.Api.Persistence.Migrations
                         .HasColumnType("text")
                         .HasColumnName("auth_provider_id");
 
+                    b.Property<long?>("AuthProviderUpdatedAtMs")
+                        .HasColumnType("bigint")
+                        .HasColumnName("auth_provider_updated_at_ms");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamptz")
                         .HasColumnName("created_at");

@@ -35,18 +35,10 @@ public sealed class ClerkUserSyncService(
         }
 
         // Select the primary email address.
-        if (string.IsNullOrWhiteSpace(data.PrimaryEmailAddressId))
-        {
-            return false;
-        }
+        var email = GetVerifiedPrimaryEmail(data);
+        var sourceUpdatedAt = data.UpdatedAt.GetValueOrDefault();
 
-        var primaryEmail = data.EmailAddresses?
-            .FirstOrDefault(email =>
-                email?.Id == data.PrimaryEmailAddressId);
-
-        if (primaryEmail is null ||
-            string.IsNullOrWhiteSpace(primaryEmail.EmailAddress) ||
-            primaryEmail.Verification?.Status != "verified")
+        if (email is null || sourceUpdatedAt <= 0)
         {
             return false;
         }
@@ -56,7 +48,8 @@ public sealed class ClerkUserSyncService(
         var user = new User
         {
             AuthProviderId = data.Id,
-            Email = primaryEmail.EmailAddress.Trim().ToLowerInvariant(),
+            Email = email,
+            AuthProviderUpdatedAtMs = sourceUpdatedAt,
             Username = data.Username,
             FirstName = data.FirstName,
             LastName = data.LastName,
@@ -97,5 +90,87 @@ public sealed class ClerkUserSyncService(
             "Clerk user successfully provisioned.");
 
         return true;
+    }
+    
+    public async Task<bool> UpdateAsync(
+        ClerkUserData data,
+        CancellationToken cancellationToken)
+    {
+        var sourceUpdatedAt = data.UpdatedAt.GetValueOrDefault();
+
+        if (string.IsNullOrWhiteSpace(data.Id) ||
+            sourceUpdatedAt <= 0)
+        {
+            return false;
+        }
+
+        var email = GetVerifiedPrimaryEmail(data);
+
+        if (email is null)
+        {
+            return false;
+        }
+
+        // Ensure the user exists, even if user.created
+        // has not been delivered yet.
+        if (!await CreateAsync(data, cancellationToken))
+        {
+            return false;
+        }
+
+        var now = DateTime.UtcNow;
+
+        var affectedRows = await dbContext.Users
+            .Where(user =>
+                user.AuthProviderId == data.Id &&
+                (user.AuthProviderUpdatedAtMs == null ||
+                 user.AuthProviderUpdatedAtMs < sourceUpdatedAt))
+            .ExecuteUpdateAsync(setters => setters
+                    .SetProperty(user => user.Email, email)
+                    .SetProperty(user => user.Username, data.Username)
+                    .SetProperty(user => user.FirstName, data.FirstName)
+                    .SetProperty(user => user.LastName, data.LastName)
+                    .SetProperty(
+                        user => user.AuthProviderUpdatedAtMs,
+                        (long?)sourceUpdatedAt)
+                    .SetProperty(user => user.UpdatedAt, now),
+                cancellationToken);
+
+        if (affectedRows == 0)
+        {
+            logger.LogInformation(
+                "No newer Clerk profile to apply.");
+        }
+        else
+        {
+            logger.LogInformation(
+                "Clerk user profile synchronized.");
+        }
+
+        return true;
+    }
+    
+    private static string? GetVerifiedPrimaryEmail(
+        ClerkUserData data)
+    {
+        if (string.IsNullOrWhiteSpace(data.PrimaryEmailAddressId))
+        {
+            return null;
+        }
+
+        var primaryEmail = data.EmailAddresses?
+            .FirstOrDefault(email =>
+                email?.Id == data.PrimaryEmailAddressId);
+
+        if (primaryEmail is null ||
+            string.IsNullOrWhiteSpace(primaryEmail.EmailAddress) ||
+            primaryEmail.Verification?.Status != "verified")
+        {
+            return null;
+        }
+
+        return primaryEmail.EmailAddress
+            .Trim()
+            .ToLowerInvariant();
     }
 }

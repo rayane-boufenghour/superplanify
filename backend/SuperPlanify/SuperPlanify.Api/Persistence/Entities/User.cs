@@ -18,5 +18,6 @@ public class User
 
     public required DateTime CreatedAt { get; set; }
     public required DateTime UpdatedAt { get; set; }
+    public long? AuthProviderUpdatedAtMs { get; set; }
     public DateTime? LastSeenAt { get; set; }
 }

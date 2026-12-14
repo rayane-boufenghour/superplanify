@@ -42,6 +42,7 @@ Table users {
 
   created_at timestamptz [not null]
   updated_at timestamptz [not null]
+  auth_provider_updated_at_ms bigint
   last_seen_at timestamptz
 }
 

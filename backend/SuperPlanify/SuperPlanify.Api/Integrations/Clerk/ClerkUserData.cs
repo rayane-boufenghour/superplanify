@@ -21,6 +21,9 @@ public sealed class ClerkUserData
 
     [JsonPropertyName("email_addresses")]
     public ClerkEmailAddressData[]? EmailAddresses { get; init; }
+    
+    [JsonPropertyName("updated_at")]
+    public long? UpdatedAt { get; init; }
 }
 
 public sealed class ClerkEmailAddressData

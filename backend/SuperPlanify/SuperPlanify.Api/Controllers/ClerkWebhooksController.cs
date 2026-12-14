@@ -82,6 +82,7 @@ public class ClerkWebhooksController(
             switch (type.GetString())
             {
                 case "user.created":
+                case "user.updated":
                 {
                     if (!root.TryGetProperty("data", out var data) ||
                         data.ValueKind != JsonValueKind.Object)
@@ -96,10 +97,12 @@ public class ClerkWebhooksController(
                         return BadRequest();
                     }
 
-                    var success = await userSyncService.CreateAsync(
-                        clerkUser,
-                        cancellationToken);
-
+                    var success = type.GetString() == "user.created"
+                        ? await userSyncService.CreateAsync(
+                            clerkUser, cancellationToken)
+                        : await userSyncService.UpdateAsync(
+                            clerkUser, cancellationToken);
+                    
                     if (!success)
                     {
                         logger.LogWarning("Invalid or incomplete Clerk user data.");
@@ -109,7 +112,6 @@ public class ClerkWebhooksController(
 
                     break;
                 }
-                case "user.updated":
                 case "user.deleted":
                     // Not implemented yet
                     return StatusCode(503);
