@@ -77,3 +77,29 @@ Timestamp conventions:
 * date-only recurrence boundaries use ISO dates inside the recurrence-rule document.
 
 All `created_at` and `updated_at` values are generated server-side.
+
+### External profile versioning
+
+The `auth_provider_updated_at_ms` column stores the last known
+profile modification timestamp from the authentication provider
+(Clerk's `data.updated_at`, expressed in Unix milliseconds).
+
+Webhooks may be delivered multiple times, out of order, or
+processed concurrently.
+
+To prevent stale events from overwriting newer user data,
+profile updates are applied only when the incoming timestamp
+is strictly greater than the stored timestamp, or when the
+stored timestamp is null.
+
+The timestamp comparison and the profile update are performed
+within the same atomic SQL statement to prevent race conditions.
+
+Duplicate and outdated events are acknowledged successfully
+without modifying the stored profile.
+
+This column is independent of `updated_at`, which tracks local
+record modifications rather than external profile versions.
+
+A null value indicates that no external profile version has
+been recorded yet, allowing compatibility with existing users.
